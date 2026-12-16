@@ -221,6 +221,11 @@ module.exports = async (req, res) => {
     const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
     const mode = body.mode || 'guide';
 
+    // LearnWow member check (shared gate in mr-pauls-classroom). The free photo lookup skips it.
+    if (mode !== 'photo') {
+      if (!(await require('./_lwgate')(req, res, 'whats-new-whats-next'))) return;
+    }
+
     if (mode === 'photo') {
       const urls = Array.isArray(body.urls) ? body.urls.map(String) : [];
       return res.status(200).json(await findSourcePhoto(urls));
