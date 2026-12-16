@@ -8,7 +8,7 @@
 <style>
   :root{
     --sun:#FFD93B; --sun-light:#FFF3B0; --cream:#FFFBEA; --ink:#1E2240; --ink-soft:#4A4F72;
-    --blue:#2B59C3; --teal:#0E9F8E; --coral:#F2665A; --purple:#7A4BD1; --line:#E9C93A;
+    --blue:#2B59C3; --teal:#0E9F8E; --coral:#F2665A; --purple:#7A4BD1; --orange:#F28C28;
   }
   *{box-sizing:border-box}
   body{margin:0;font-family:'Nunito',sans-serif;color:var(--ink);background:var(--sun);line-height:1.6}
@@ -16,7 +16,6 @@
   h1,h2,h3{font-family:'Fredoka',sans-serif;margin:0 0 8px}
   button{font-family:inherit;cursor:pointer}
 
-  /* Banner */
   .banner{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin-bottom:14px}
   .banner div{background:var(--cream);border:3px solid var(--ink);border-radius:14px;text-align:center;padding:10px 4px;box-shadow:3px 3px 0 var(--ink)}
   .banner span{display:block;font-size:30px;line-height:1.2}
@@ -30,7 +29,6 @@
   .card{background:var(--cream);border:3px solid var(--ink);border-radius:18px;padding:18px 20px;margin-bottom:16px;box-shadow:5px 5px 0 var(--ink)}
   .step{display:inline-block;background:var(--ink);color:var(--sun);font-family:'Fredoka';border-radius:999px;padding:2px 12px;font-size:14px;margin-bottom:6px}
 
-  /* Doors */
   .doors{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
   @media(max-width:800px){.doors{grid-template-columns:repeat(2,1fr)}}
   .door{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:14px 10px;text-align:center;transition:.15s}
@@ -39,11 +37,10 @@
   .door small{color:var(--ink-soft);font-size:13px}
   .door.on{background:var(--sun-light);transform:translateY(-3px);box-shadow:4px 4px 0 var(--blue);border-color:var(--blue)}
 
-  .grades{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
   .chip{background:#fff;border:2px solid var(--ink);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px}
   .chip.on{background:var(--blue);color:#fff;border-color:var(--blue)}
 
-  /* Topics */
   .cats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
   @media(max-width:800px){.cats{grid-template-columns:1fr}}
   .cat h3{font-size:18px;margin-bottom:8px}
@@ -52,12 +49,12 @@
   .tile .e{display:block;font-size:24px;margin-bottom:2px}
   .tile.on{background:var(--teal);color:#fff;border-color:var(--teal)}
 
-  label.small{font-weight:800;font-size:14px;display:block;margin:12px 0 4px}
+  label.small{font-weight:800;font-size:14px;display:block;margin:14px 0 4px}
   .hint{font-size:13px;color:var(--ink-soft);margin:0 0 6px}
   .boxrow{display:flex;gap:8px;align-items:stretch}
-  .boxrow input,.boxrow textarea{flex:1;border:2px solid var(--ink);border-radius:12px;padding:10px 12px;font-size:16px;font-family:inherit;background:#fff}
+  .boxrow input,.boxrow textarea{flex:1;border:2px solid var(--ink);border-radius:12px;padding:10px 12px;font-size:16px;font-family:inherit;background:#fff;min-width:0}
   textarea{min-height:70px;resize:vertical}
-  .mic{border:2px solid var(--ink);background:#fff;border-radius:12px;width:48px;font-size:20px}
+  .mic{border:2px solid var(--ink);background:#fff;border-radius:12px;width:48px;font-size:20px;flex:none}
   .mic.live{background:var(--coral);color:#fff;border-color:var(--coral);animation:pulse 1s infinite}
   @keyframes pulse{50%{opacity:.6}}
   .tinybtns{display:flex;gap:6px;margin-top:5px}
@@ -66,55 +63,86 @@
   .erasewords{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
   .erasewords span{background:#FFE1DE;border:1.5px solid var(--coral);border-radius:8px;padding:1px 8px;font-size:14px;cursor:pointer}
 
-  .go{background:var(--coral);color:#fff;border:3px solid var(--ink);border-radius:14px;font-family:'Fredoka';font-size:20px;padding:12px 26px;box-shadow:4px 4px 0 var(--ink);margin-top:14px}
+  .go{background:var(--coral);color:#fff;border:3px solid var(--ink);border-radius:14px;font-family:'Fredoka';font-size:20px;padding:12px 26px;box-shadow:4px 4px 0 var(--ink);margin-top:16px}
   .go:disabled{opacity:.5}
 
-  /* Controls */
   .controls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
   .controls button{background:#fff;border:2px solid var(--ink);border-radius:10px;padding:6px 12px;font-weight:800;font-size:14px}
 
-  /* Loading */
   .loading{text-align:center;padding:26px 10px}
   .spinner{font-size:46px;display:inline-block;animation:spin 2.4s linear infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
   .dyk{background:var(--sun-light);border:2px dashed var(--ink);border-radius:14px;padding:14px;max-width:600px;margin:14px auto 0;font-size:16px}
   .dyk b{font-family:'Fredoka';color:var(--purple)}
 
-  /* Result */
+  /* Audience tabs */
+  .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+  @media(max-width:700px){.tabs{grid-template-columns:repeat(2,1fr)}}
+  .tab{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:8px 6px;font-weight:800;font-size:14px}
+  .tab.on{background:var(--ink);color:var(--sun)}
+  .tabnote{font-size:13px;color:var(--ink-soft);margin:-2px 0 10px}
+  .subswitch{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+
   .res h2{font-size:28px}
   .meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
   .pill{background:var(--ink);color:var(--sun);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:800}
+  .winnote{background:#FFF0D9;border:2px solid var(--orange);border-radius:12px;padding:8px 12px;font-weight:700;margin-bottom:10px}
   .sec{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:14px 16px;margin:12px 0}
   .sec h3{font-size:19px;color:var(--blue)}
-  .tip{background:#E3F7F3;border-color:var(--teal)}
-  .tip h3{color:var(--teal)}
-  .fact{background:#F1E9FF;border-color:var(--purple)}
-  .fact h3{color:var(--purple)}
+  .tip{background:#E3F7F3;border-color:var(--teal)} .tip h3{color:var(--teal)}
+  .fact{background:#F1E9FF;border-color:var(--purple)} .fact h3{color:var(--purple)}
+  .cool{background:#E6F0FF;border-color:var(--blue)} .cool h3{color:var(--blue)}
+  .why{background:#FFF0D9;border-color:var(--orange)} .why h3{color:var(--orange)}
   .future{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
   @media(max-width:800px){.future{grid-template-columns:1fr}}
   .future div{background:var(--sun-light);border-radius:12px;padding:10px 12px}
   .future b{font-family:'Fredoka';display:block}
+  .bottomline{background:var(--ink);color:var(--sun);border-radius:16px;padding:18px 20px;margin:14px 0;font-family:'Fredoka';font-size:26px;line-height:1.3;text-align:center}
+  .bottomline small{display:block;font-size:14px;color:#E6E8FF;letter-spacing:1px;margin-bottom:4px}
   .defs dt{font-weight:800}
-  .defs dd{margin:0 0 8px 0}
-  .srcs a{color:var(--blue);font-weight:700}
+  .defs dd{margin:0 0 10px 0}
+  .defs a,.srcs a{color:var(--blue);font-weight:700}
   .pb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
   .pb div{background:var(--cream);border-radius:10px;padding:8px 10px}
   @media(max-width:700px){.pb{grid-template-columns:1fr}}
   ol,ul{padding-left:22px;margin:6px 0}
+
+  /* Images */
+  .imgrow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+  @media(max-width:700px){.imgrow{grid-template-columns:1fr}}
+  .imgbox{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:10px;text-align:center;min-height:120px;display:flex;flex-direction:column;justify-content:center}
+  .imgbox img{width:100%;border-radius:10px;max-height:360px;object-fit:cover}
+  .imgbox .cap{font-size:12.5px;color:var(--ink-soft);margin-top:6px}
+  .imgbox .cap a{color:var(--blue);font-weight:700}
+  .imgbox button{background:var(--purple);color:#fff;border:2px solid var(--ink);border-radius:12px;padding:10px 14px;font-weight:800;font-size:15px;margin:0 auto}
+  .ailabel{display:inline-block;background:var(--purple);color:#fff;border-radius:999px;padding:1px 10px;font-size:12px;font-weight:800;margin-top:6px}
+
+  /* Reading on their own: bigger, easier */
+  .bigread{font-size:20px;line-height:1.7}
+  .bigread h2{font-size:32px}
+  .bigread .sec h3{font-size:23px}
+  .bigread .bottomline{font-size:30px}
+
   .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
   .actions button{background:var(--blue);color:#fff;border:2px solid var(--ink);border-radius:12px;padding:8px 14px;font-weight:800;font-size:14px}
   .actions button.alt{background:#fff;color:var(--ink)}
   .answer{background:var(--sun-light);border-radius:12px;padding:12px 14px;margin-top:10px}
+  .upd{background:var(--cream);border:2px solid var(--ink);border-radius:12px;padding:10px 12px;margin-top:10px}
+  .upd .d{font-size:13px;font-weight:800;color:var(--orange)}
+  .upd b{font-family:'Fredoka';font-size:17px;display:block}
+  .upd a{color:var(--blue);font-weight:700}
+  .upd button{background:var(--teal);color:#fff;border:2px solid var(--ink);border-radius:10px;padding:5px 12px;font-weight:800;font-size:13px;margin-top:6px}
+  .curious-label{font-family:'Fredoka';font-size:18px;white-space:nowrap;align-self:center}
+  @media(max-width:700px){.curious-row{flex-wrap:wrap}.curious-label{width:100%}}
   .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:12px;font-weight:700;display:none;z-index:9;max-width:90%;text-align:center}
   .err{background:#FFE1DE;border:2px solid var(--coral);border-radius:12px;padding:12px}
   .hidden{display:none !important}
-  .disclaim{font-size:12.5px;color:var(--ink-soft);text-align:center;margin-top:6px}
+  .disclaim{font-size:12.5px;color:var(--ink-soft);text-align:center;margin-top:8px}
 </style>
 </head>
 <body>
 <div class="wrap">
 
-  <!-- Image banner -->
   <div class="banner">
     <div><span>🚀</span><small>Space</small></div>
     <div><span>🤖</span><small>Robots</small></div>
@@ -132,19 +160,27 @@
   </div>
 
   <div id="setup">
-    <!-- Step 1: Door -->
     <div class="card">
       <div class="step">Step 1</div>
       <h2>Who is this for?</h2>
-      <div class="doors" id="doors">
+      <div class="doors">
         <button class="door" data-door="adult"><div class="ico">☕</div><b>Just for Me</b><small>An adult reading for their own interest</small></button>
         <button class="door" data-door="teen"><div class="ico">🎧</div><b>Parent &amp; Teen</b><small>A talking guide for ages 13 to 18</small></button>
-        <button class="door" data-door="kid"><div class="ico">🧸</div><b>Parent &amp; Young Kid</b><small>A read-aloud story for ages 5 to 10</small></button>
+        <button class="door" data-door="kid"><div class="ico">🧸</div><b>Young Kid</b><small>Read together, or a kid reading on their own</small></button>
         <button class="door" data-door="teacher"><div class="ico">🍎</div><b>Teacher &amp; Class</b><small>A lesson plan plus a printable handout</small></button>
       </div>
+
+      <div id="kidWrap" class="hidden">
+        <label class="small">How will it be read?</label>
+        <div class="chips" id="kidModes">
+          <button class="chip" data-kid="together">📖 Read It Together</button>
+          <button class="chip" data-kid="self">🧒 I'm Reading It Myself</button>
+        </div>
+      </div>
+
       <div id="gradeWrap" class="hidden">
         <label class="small">Pick a grade band</label>
-        <div class="grades" id="grades">
+        <div class="chips" id="grades">
           <button class="chip" data-grade="Grades K to 2">K–2</button>
           <button class="chip" data-grade="Grades 3 to 5">3–5</button>
           <button class="chip" data-grade="Grades 6 to 8">6–8</button>
@@ -159,7 +195,6 @@
       </div>
     </div>
 
-    <!-- Step 2: Topic -->
     <div class="card">
       <div class="step">Step 2</div>
       <h2>Pick a topic</h2>
@@ -172,12 +207,19 @@
       </div>
       <div class="tinybtns" data-for="otherTopic"></div>
 
+      <label class="small">How recent?</label>
+      <div class="chips" id="windows">
+        <button class="chip" data-win="month">Last Month</button>
+        <button class="chip on" data-win="3months">Last 3 Months</button>
+        <button class="chip" data-win="6months">Last 6 Months</button>
+        <button class="chip" data-win="year">This Past Year</button>
+      </div>
+
       <button class="go" id="goBtn" disabled>✨ Find What's New</button>
       <p class="disclaim">AI-written guide based on real, linked news sources. Always check the sources before presenting.</p>
     </div>
   </div>
 
-  <!-- Results -->
   <div id="resultArea" class="hidden">
     <div class="controls">
       <button id="cStop">⏹ Stop</button>
@@ -196,18 +238,10 @@
 const API = '/api/guide';
 
 const CATS = [
-  { name:'Science', icon:'🔬', topics:[
-    ['🚀','Space'],['🫀','Medicine & the Body'],['⛈️','Earth & Weather'],
-    ['🦉','Animals & Nature'],['⚗️','Chemistry & Materials'],['⚡','Physics & Energy']]},
-  { name:'Technology', icon:'💻', topics:[
-    ['🧠','AI'],['🤖','Robots'],['🖥️','Computers & Chips'],
-    ['📱','Phones & Gadgets'],['🚗','Cars & Transportation'],['🔒','Internet & Online Safety']]},
-  { name:'Mass Communications', icon:'📡', topics:[
-    ['📰','News & Reporting'],['💬','Social Media'],['📺','TV & Streaming'],
-    ['🎬','Movies & Video'],['🎙️','Radio & Podcasts'],['🎓','Online Educational Platforms']]},
-  { name:'More School Subjects', icon:'📚', topics:[
-    ['➗','Math'],['🏗️','Engineering'],['🏺','History Discoveries'],
-    ['🗺️','Geography & Maps'],['📖','Reading & Language'],['🎨','Art & Music']]}
+  { name:'Science', icon:'🔬', topics:[['🚀','Space'],['🫀','Medicine & the Body'],['⛈️','Earth & Weather'],['🦉','Animals & Nature'],['⚗️','Chemistry & Materials'],['⚡','Physics & Energy']]},
+  { name:'Technology', icon:'💻', topics:[['🧠','AI'],['🤖','Robots'],['🖥️','Computers & Chips'],['📱','Phones & Gadgets'],['🚗','Cars & Transportation'],['🔒','Internet & Online Safety']]},
+  { name:'Mass Communications', icon:'📡', topics:[['📰','News & Reporting'],['💬','Social Media'],['📺','TV & Streaming'],['🎬','Movies & Video'],['🎙️','Radio & Podcasts'],['🎓','Online Educational Platforms']]},
+  { name:'More School Subjects', icon:'📚', topics:[['➗','Math'],['🏗️','Engineering'],['🏺','History Discoveries'],['🗺️','Geography & Maps'],['📖','Reading & Language'],['🎨','Art & Music']]}
 ];
 
 const FACTS = [
@@ -225,41 +259,55 @@ const FACTS = [
   'Sound travels about four times faster through water than through air.'
 ];
 
-const state = { door:null, grade:null, topic:null, category:null, controller:null, lastBody:null, guide:null, factTimer:null, paused:false };
+const DOOR_LABEL = { adult:'Just for Me', teen:'Parent & Teen', kid:'Young Kid', teacher:'Teacher & Class' };
+const DOOR_ICON = { adult:'☕', teen:'🎧', kid:'🧸', teacher:'🍎' };
+const GRADES = [['Grades K to 2','K–2'],['Grades 3 to 5','3–5'],['Grades 6 to 8','6–8'],['Grades 9 to 12','9–12']];
 
-/* ---------- Build topic tiles ---------- */
+const state = {
+  door:null, kidMode:'together', grade:null, topic:null, category:null, win:'3months',
+  view:null,          // {door, kidMode, grade} currently shown
+  base:null,          // first researched guide (facts for rewrites)
+  cache:{},           // audience versions kept for this visit
+  photo:undefined, aiImage:null,
+  controller:null, lastBody:null, factTimer:null, paused:false
+};
+
+/* ---------- Setup ---------- */
 const catsEl = document.getElementById('cats');
 CATS.forEach(c=>{
-  const d = document.createElement('div'); d.className='cat';
-  d.innerHTML = `<h3>${c.icon} ${c.name}</h3><div class="tiles"></div>`;
-  const t = d.querySelector('.tiles');
+  const d=document.createElement('div'); d.className='cat';
+  d.innerHTML=`<h3>${c.icon} ${c.name}</h3><div class="tiles"></div>`;
+  const t=d.querySelector('.tiles');
   c.topics.forEach(([e,name])=>{
-    const b = document.createElement('button'); b.className='tile';
-    b.innerHTML = `<span class="e">${e}</span>${name}`;
-    b.onclick = ()=>{
-      document.querySelectorAll('.tile').forEach(x=>x.classList.remove('on'));
-      b.classList.add('on'); state.topic=name; state.category=c.name;
-      document.getElementById('otherTopic').value=''; refreshGo();
-    };
+    const b=document.createElement('button'); b.className='tile';
+    b.innerHTML=`<span class="e">${e}</span>${name}`;
+    b.onclick=()=>{ document.querySelectorAll('.tile').forEach(x=>x.classList.remove('on')); b.classList.add('on'); state.topic=name; state.category=c.name; document.getElementById('otherTopic').value=''; refreshGo(); };
     t.appendChild(b);
   });
   catsEl.appendChild(d);
 });
 
-/* ---------- Doors & grades ---------- */
 document.querySelectorAll('.door').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('.door').forEach(x=>x.classList.remove('on'));
   b.classList.add('on'); state.door=b.dataset.door;
   document.getElementById('gradeWrap').classList.toggle('hidden', state.door!=='teacher');
+  document.getElementById('kidWrap').classList.toggle('hidden', state.door!=='kid');
+  if(state.door==='kid') markKid();
   refreshGo();
 });
+function markKid(){ document.querySelectorAll('#kidModes .chip').forEach(x=>x.classList.toggle('on', x.dataset.kid===state.kidMode)); }
+document.querySelectorAll('#kidModes .chip').forEach(b=>b.onclick=()=>{ state.kidMode=b.dataset.kid; markKid(); });
 document.querySelectorAll('#grades .chip').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('#grades .chip').forEach(x=>x.classList.remove('on'));
   b.classList.add('on'); state.grade=b.dataset.grade;
   document.getElementById('gradeOtherWrap').classList.toggle('hidden', state.grade!=='other');
   refreshGo();
 });
-document.getElementById('otherTopic').addEventListener('input', e=>{
+document.querySelectorAll('#windows .chip').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#windows .chip').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); state.win=b.dataset.win;
+});
+document.getElementById('otherTopic').addEventListener('input',e=>{
   if(e.target.value.trim()){ document.querySelectorAll('.tile').forEach(x=>x.classList.remove('on')); state.topic=null; state.category=null; }
   refreshGo();
 });
@@ -273,12 +321,12 @@ function refreshGo(){
   document.getElementById('goBtn').disabled = !ok;
 }
 
-/* ---------- Erase / Clear under every text box ---------- */
+/* ---------- Erase / Clear ---------- */
 function wireTiny(holder){
-  const id = holder.dataset.for; const box = document.getElementById(id);
-  holder.innerHTML = '<button type="button" class="er">Erase</button><button type="button" class="cl">Clear</button>';
-  const words = document.createElement('div'); words.className='erasewords hidden'; holder.after(words);
-  const er = holder.querySelector('.er');
+  const box=document.getElementById(holder.dataset.for);
+  holder.innerHTML='<button type="button" class="er">Erase</button><button type="button" class="cl">Clear</button>';
+  const words=document.createElement('div'); words.className='erasewords hidden'; holder.after(words);
+  const er=holder.querySelector('.er');
   function draw(){
     words.innerHTML='';
     box.value.split(/\s+/).filter(Boolean).forEach((w,i,arr)=>{
@@ -293,7 +341,7 @@ function wireTiny(holder){
 }
 document.querySelectorAll('.tinybtns').forEach(wireTiny);
 
-/* ---------- Microphone: stays on through pauses until Ask/Send ---------- */
+/* ---------- Mic: stays on through pauses until Ask/Send ---------- */
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 let rec=null, recTarget=null, recWanted=false, recBase='';
 function micOff(){ recWanted=false; if(rec){ try{rec.stop()}catch(e){} } document.querySelectorAll('.mic').forEach(m=>m.classList.remove('live')); }
@@ -318,44 +366,63 @@ document.querySelectorAll('.mic').forEach(wireMic);
 
 /* ---------- Helpers ---------- */
 function esc(s){ return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-function md(s){ return esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').split(/\n\s*\n/).map(p=>`<p>${p.replace(/\n/g,'<br>')}</p>`).join(''); }
+function md(s){ if(s==null||String(s).trim()==='') return ''; return esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').split(/\n\s*\n/).map(p=>`<p>${p.replace(/\n/g,'<br>')}</p>`).join(''); }
+function inl(s){ return esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>'); }
 function plain(s){ return String(s??'').replace(/\*\*/g,''); }
 function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.style.display='block'; clearTimeout(t._h); t._h=setTimeout(()=>t.style.display='none',3500); }
-const DOOR_LABEL = { adult:'Just for Me', teen:'Parent & Teen', kid:'Parent & Young Kid', teacher:'Teacher & Class' };
-const AUDIENCE = { adult:'a curious adult', teen:'a parent talking with a teenager', kid:'a parent reading to a young child (keep it very simple)', teacher:'a teacher presenting to a class' };
+function keyOf(v){ return v.door + (v.door==='kid' ? ':'+v.kidMode : '') + (v.door==='teacher' ? ':'+(v.grade||'') : ''); }
+function viewLabel(v){
+  if(v.door==='kid') return v.kidMode==='self' ? 'Kids Reading on Their Own' : 'Parent & Young Kid';
+  return DOOR_LABEL[v.door];
+}
+function audienceText(v){
+  return { adult:'a curious adult', teen:'a parent talking with a teenager', teacher:'a teacher presenting to '+(v.grade||'a class'),
+    kid: v.kidMode==='self' ? 'a child aged 7 to 10 reading alone (very short sentences, easy words)' : 'a parent reading to a young child (keep it very simple)' }[v.door];
+}
+async function post(body){
+  state.controller=new AbortController();
+  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:state.controller.signal});
+  const data=await r.json();
+  if(!r.ok||data.error) throw new Error(data.error||'Something went wrong');
+  return data;
+}
 
-/* ---------- Loading with Did You Know ---------- */
-function showLoading(msg){
+/* ---------- Loading ---------- */
+function showLoading(msg, sub){
   const card=document.getElementById('resultCard');
   let i=Math.floor(Math.random()*FACTS.length);
-  card.innerHTML=`<div class="loading"><div class="spinner">🔭</div><h3>${esc(msg)}</h3><p class="hint">Searching real news sources. This can take up to a minute.</p><div class="dyk"><b>Did You Know?</b><br><span id="dykText">${esc(FACTS[i])}</span></div></div>`;
+  card.innerHTML=`${state.base?tabsHTML():''}<div class="loading"><div class="spinner">🔭</div><h3>${esc(msg)}</h3><p class="hint">${esc(sub||'Searching real news sources. This can take up to a minute.')}</p><div class="dyk"><b>Did You Know?</b><br><span id="dykText">${esc(FACTS[i])}</span></div></div>`;
+  if(state.base) wireTabs();
   clearInterval(state.factTimer);
   state.factTimer=setInterval(()=>{ i=(i+1)%FACTS.length; const el=document.getElementById('dykText'); if(el) el.textContent=FACTS[i]; },6000);
 }
 
-/* ---------- Run a guide ---------- */
+/* ---------- First guide (live search) ---------- */
 async function run(body){
   micOff(); stopSpeech();
-  state.lastBody=body; state.guide=null;
+  state.lastBody=body; state.base=null; state.cache={}; state.photo=undefined; state.aiImage=null;
+  state.view={door:body.door, kidMode:body.kidMode, grade:body.grade};
   document.getElementById('setup').classList.add('hidden');
   document.getElementById('resultArea').classList.remove('hidden');
   window.scrollTo({top:0,behavior:'smooth'});
   showLoading(`Finding what's new in ${body.topic}...`);
-  state.controller=new AbortController();
   try{
-    const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:state.controller.signal});
-    const data=await r.json();
+    const data=await post(body);
     clearInterval(state.factTimer);
-    if(!r.ok||data.error) throw new Error(data.error||'Something went wrong');
     if(data.clarify) return showClarify(data.clarify, body);
-    state.guide=data; render(data, body);
-  }catch(e){
-    clearInterval(state.factTimer);
-    if(e.name==='AbortError'){ document.getElementById('resultCard').innerHTML='<div class="err">Stopped. Press Restart to try again, or Back to Start.</div>'; return; }
-    document.getElementById('resultCard').innerHTML=`<div class="err">${esc(e.message)} Press Restart to try again.</div>`;
-  }
+    data._topic=body.topic;
+    state.base=data; state.cache[keyOf(state.view)]=data;
+    render();
+    loadPhoto();
+  }catch(e){ clearInterval(state.factTimer); showErr(e); }
 }
-
+function showErr(e){
+  const card=document.getElementById('resultCard');
+  card.innerHTML = (state.base?tabsHTML():'') + (e.name==='AbortError'
+    ? '<div class="err">Stopped. Press Restart to try again, or Back to Start.</div>'
+    : `<div class="err">${esc(e.message)} Press Restart to try again.</div>`);
+  if(state.base) wireTabs();
+}
 function showClarify(q, body){
   const card=document.getElementById('resultCard');
   card.innerHTML=`<h2>Quick question</h2><p>${esc(q)}</p>
@@ -363,36 +430,91 @@ function showClarify(q, body){
     <div class="tinybtns" data-for="clarifyBox"></div>
     <div class="actions"><button id="clarifySend">Send</button></div>`;
   card.querySelectorAll('.tinybtns').forEach(wireTiny); card.querySelectorAll('.mic').forEach(wireMic);
-  document.getElementById('clarifySend').onclick=()=>{
-    micOff(); const a=document.getElementById('clarifyBox').value.trim(); if(!a) return;
-    run({...body, clarifyAnswer:a});
-  };
+  document.getElementById('clarifySend').onclick=()=>{ micOff(); const a=document.getElementById('clarifyBox').value.trim(); if(a) run({...body, clarifyAnswer:a}); };
 }
-
 document.getElementById('goBtn').onclick=()=>{
-  const body={ mode:'guide', door:state.door, topic:currentTopic(), category:state.category||'', grade: state.door==='teacher'?currentGrade():'' };
-  run(body);
+  run({ mode:'guide', door:state.door, kidMode:state.kidMode, topic:currentTopic(), category:state.category||'',
+        grade: state.door==='teacher'?currentGrade():'', window:state.win });
 };
 
+/* ---------- Audience tabs (same story, new audience) ---------- */
+function tabsHTML(){
+  const v=state.view;
+  let h=`<div class="tabs">${['adult','teen','kid','teacher'].map(d=>`<button class="tab ${v.door===d?'on':''}" data-tab="${d}">${DOOR_ICON[d]} ${DOOR_LABEL[d]}</button>`).join('')}</div>
+    <p class="tabnote">Tap a tab to see this same story told for a different audience.</p>`;
+  if(v.door==='kid') h+=`<div class="subswitch"><button class="chip ${v.kidMode!=='self'?'on':''}" data-sub="together">📖 Read It Together</button><button class="chip ${v.kidMode==='self'?'on':''}" data-sub="self">🧒 I'm Reading It Myself</button></div>`;
+  if(v.door==='teacher'){
+    const isOther = v.grade && !GRADES.some(([g])=>g===v.grade);
+    h+=`<div class="subswitch">${GRADES.map(([g,l])=>`<button class="chip ${v.grade===g?'on':''}" data-grade2="${g}">${l}</button>`).join('')}<button class="chip ${isOther?'on':''}" id="tabOther">Other</button></div>
+    <div id="tabOtherWrap" class="hidden" style="margin-bottom:12px"><p class="hint">For example: mixed ages, college class, homeschool group</p>
+      <div class="boxrow"><input id="tabGradeOther" type="text" aria-label="Other grade or group"><button class="chip" id="tabOtherGo">Go</button></div>
+      <div class="tinybtns" data-for="tabGradeOther"></div></div>`;
+  }
+  return h;
+}
+function wireTabs(){
+  const card=document.getElementById('resultCard');
+  card.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{
+    const d=b.dataset.tab, v=state.view;
+    if(d===v.door) return;
+    const nv={door:d, kidMode: d==='kid' ? (v.kidMode||'together') : 'together', grade: d==='teacher' ? (state.lastTeacherGrade||null) : null};
+    if(d==='teacher' && !nv.grade){ state.view=nv; return askGrade(); }
+    switchView(nv);
+  });
+  card.querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>switchView({...state.view, kidMode:b.dataset.sub}));
+  card.querySelectorAll('[data-grade2]').forEach(b=>b.onclick=()=>switchView({...state.view, grade:b.dataset.grade2}));
+  const to=card.querySelector('#tabOther');
+  if(to){
+    to.onclick=()=>{ const w=card.querySelector('#tabOtherWrap'); w.classList.toggle('hidden'); const t=w.querySelector('.tinybtns'); if(t && !t.innerHTML) wireTiny(t); };
+    card.querySelector('#tabOtherGo').onclick=()=>{ const val=card.querySelector('#tabGradeOther').value.trim(); if(val) switchView({...state.view, grade:val}); };
+  }
+}
+function askGrade(){
+  const card=document.getElementById('resultCard');
+  card.innerHTML=tabsHTML()+`<div class="sec"><h3>🍎 Pick a grade band for the class version</h3><p class="hint">Tap one of the grade buttons above.</p></div>`;
+  wireTabs();
+}
+async function switchView(nv){
+  stopSpeech();
+  if(nv.door==='teacher') state.lastTeacherGrade=nv.grade;
+  state.view=nv;
+  const k=keyOf(nv);
+  if(state.cache[k]) return render();
+  showLoading(`Rewriting for ${viewLabel(nv)}...`, 'Same story, new audience. This takes about 30 seconds.');
+  try{
+    const data=await post({ mode:'rewrite', door:nv.door, kidMode:nv.kidMode, grade:nv.grade||'',
+      base:{ topic:state.base._topic, title:state.base.title, news_date:state.base.news_date, window_note:state.base.window_note, who:state.base.who,
+             what_happened:state.base.what_happened, deep_dive:state.base.deep_dive||state.base.explanation||state.base.story||'', future:state.base.future, sources:state.base.sources } });
+    clearInterval(state.factTimer);
+    state.cache[k]=data; if(keyOf(state.view)===k) render();
+  }catch(e){ clearInterval(state.factTimer); showErr(e); }
+}
+
 /* ---------- Render ---------- */
-function list(arr, ordered){ if(!arr||!arr.length) return ''; const t=ordered?'ol':'ul'; return `<${t}>${arr.map(x=>`<li>${md(x).replace(/^<p>|<\/p>$/g,'')}</li>`).join('')}</${t}>`; }
+function list(arr, ordered){ if(!arr||!arr.length) return ''; const t=ordered?'ol':'ul'; return `<${t}>${arr.map(x=>`<li>${inl(x)}</li>`).join('')}</${t}>`; }
 function sec(title, inner, cls=''){ return inner ? `<div class="sec ${cls}"><h3>${title}</h3>${inner}</div>` : ''; }
+function learnLink(term){ return 'https://en.wikipedia.org/wiki/Special:Search?search='+encodeURIComponent(plain(term)); }
 
-function render(g, body){
-  const d=body.door;
-  let h=`<div class="res"><div class="meta"><span class="pill">${esc(DOOR_LABEL[d])}</span><span class="pill">${esc(body.topic)}</span>${body.grade?`<span class="pill">${esc(body.grade)}</span>`:''}${g.news_date?`<span class="pill">📅 ${esc(g.news_date)}</span>`:''}</div>
-  <h2>${esc(g.title)}</h2>${g.who?`<p class="hint"><b>Who:</b> ${esc(g.who)}</p>`:''}`;
+function render(){
+  const v=state.view, g=state.cache[keyOf(v)], d=v.door, self=(d==='kid'&&v.kidMode==='self');
+  if(!g) return;
+  let h=tabsHTML();
+  h+=`<div class="res ${self?'bigread':''}"><div class="meta"><span class="pill">${esc(viewLabel(v))}</span><span class="pill">${esc(state.base._topic)}</span>${v.grade&&d==='teacher'?`<span class="pill">${esc(v.grade)}</span>`:''}${g.news_date?`<span class="pill">📅 ${esc(g.news_date)}</span>`:''}</div>`;
+  if(g.window_note) h+=`<div class="winnote">🕒 ${esc(g.window_note)}</div>`;
+  h+=`<h2>${esc(g.title)}</h2>${g.who?`<p class="hint"><b>Who:</b> ${esc(g.who)}</p>`:''}`;
 
-  if(d==='kid') h+=sec('📖 Read-Aloud Story', md(g.story));
+  // Images
+  h+=`<div class="imgrow"><div class="imgbox" id="srcPhoto">${photoHTML()}</div><div class="imgbox" id="aiBox">${aiHTML()}</div></div>`;
+
+  if(d==='kid') h+=sec(self?'📖 Read It Yourself':'📖 Read-Aloud Story', md(g.story));
+  if(self) h+=sec('⭐ Why Is This Important?', md(g.why_important), 'why');
   if(d==='teacher') h+=sec('🎣 Hook to Open Class', md(g.hook));
-
-  h+=sec('🔎 What Happened', md(d==='teacher' && g.explanation ? g.explanation : g.what_happened));
+  if(!self) h+=sec('🔎 What Happened', md(d==='teacher' && g.explanation ? g.explanation : g.what_happened));
   if(d==='adult') h+=sec('🧩 The Deep Dive', md(g.deep_dive));
 
   if(g.future) h+=sec('🔮 Now What? What This Could Mean for the Future', `<div class="future">
-    <div><b>In 1 Year</b>${md(g.future.one_year)}</div>
-    <div><b>In 5 Years</b>${md(g.future.five_years)}</div>
-    <div><b>In 20 Years</b>${md(g.future.twenty_years)}</div></div>`);
+    <div><b>In 1 Year</b>${md(g.future.one_year)}</div><div><b>In 5 Years</b>${md(g.future.five_years)}</div><div><b>In 20 Years</b>${md(g.future.twenty_years)}</div></div>`);
+  if(g.bottom_line) h+=`<div class="bottomline"><small>THE BOTTOM LINE</small>${inl(g.bottom_line)}</div>`;
 
   if(d==='adult') h+=sec('🤔 Big Questions to Think About', list(g.big_questions,true));
   if(d==='teen'){
@@ -401,16 +523,18 @@ function render(g, body){
     if(g.pushback&&g.pushback.length) h+=sec('🙄 If They Push Back', g.pushback.map(p=>`<div class="pb"><div><b>They might say:</b><br>${esc(p.they_might_say)}</div><div><b>You could say:</b><br>${esc(p.you_could_say)}</div></div>`).join(''));
     h+=sec('💬 Conversation Starters', list(g.starters,true));
   }
-  if(d==='kid') h+=sec('❓ Questions to Ask Your Child', list(g.simple_questions,true));
+  if(d==='kid' && !self) h+=sec('❓ Questions to Ask Your Child', list(g.simple_questions,true));
+  if(self) h+=sec('🤔 Think About It', list(g.think_about,true));
   if(d==='teacher'){
     if(g.activity) h+=sec('✂️ Class Activity: '+esc(g.activity.name||''), `<p><b>Time:</b> ${esc(g.activity.minutes||'')} &nbsp; <b>Materials:</b> ${esc(g.activity.materials||'')}</p>${list(g.activity.steps,true)}`);
     h+=sec('🗣️ Discussion Questions', list(g.discussion,true));
   }
 
-  h+=sec('🎤 How to Present This', md(g.present_tip), 'tip');
+  if(!self) h+=sec('🎤 How to Present This', md(g.present_tip), 'tip');
   if(g.did_you_know) h+=sec('💡 Did You Know?', md(g.did_you_know), 'fact');
+  if(g.cool_factor) h+=sec('😎 The Cool Factor!', md(g.cool_factor), 'cool');
 
-  if(g.definitions&&g.definitions.length) h+=sec('📘 Words to Know', `<dl class="defs">${g.definitions.map(x=>`<dt>${esc(x.term)}</dt><dd>${esc(x.meaning)}</dd>`).join('')}</dl>`);
+  if(g.definitions&&g.definitions.length) h+=sec('📘 Words to Know', `<dl class="defs">${g.definitions.map(x=>`<dt>${esc(x.term)}</dt><dd>${esc(x.meaning)} <a href="${learnLink(x.term)}" target="_blank" rel="noopener">Learn more →</a></dd>`).join('')}</dl>`);
   if(g.sources&&g.sources.length) h+=sec('🔗 Sources', `<ul class="srcs">${g.sources.map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a> — ${esc(s.outlet||'')}${s.date?', '+esc(s.date):''}</li>`).join('')}</ul>`);
 
   h+=`<div class="actions">
@@ -424,36 +548,79 @@ function render(g, body){
     <div class="tinybtns" data-for="fuBox"></div>
     <div class="actions"><button id="fuSend">Ask</button></div>
     <div id="fuOut"></div>
+  </div>
+  <div class="sec"><h3>🧐 Just Curious</h3><p class="hint">Any subject at all, for example: the Mars rovers, electric planes, new dinosaur finds</p>
+    <div class="boxrow curious-row"><span class="curious-label">Any updates on</span><input id="cuBox" type="text" aria-label="Any updates on"><button class="mic" data-mic="cuBox">🎤</button></div>
+    <div class="tinybtns" data-for="cuBox"></div>
+    <div class="actions"><button id="cuSend">Check for Updates</button></div>
+    <div id="cuOut"></div>
   </div></div>`;
 
   const card=document.getElementById('resultCard'); card.innerHTML=h;
+  wireTabs();
   card.querySelectorAll('.tinybtns').forEach(wireTiny); card.querySelectorAll('.mic').forEach(wireMic);
-  document.getElementById('aRead').onclick=()=>speak(readText(g,d));
+  document.getElementById('aRead').onclick=()=>speak(readText(g,v));
   document.getElementById('aCopy').onclick=copyForAI;
   document.getElementById('aNew').onclick=backToStart;
-  if(d==='teacher') document.getElementById('aPrint').onclick=()=>printHandout(g, body);
+  if(d==='teacher') document.getElementById('aPrint').onclick=()=>printHandout(g, v);
   document.getElementById('fuSend').onclick=askFollowup;
+  document.getElementById('cuSend').onclick=askUpdates;
+  wireAI();
 }
 
-/* ---------- Follow-up questions ---------- */
+/* ---------- Images: source photo + AI illustration ---------- */
+function photoHTML(){
+  if(state.photo===undefined) return '<p class="hint">📷 Looking for a photo from the news source...</p>';
+  if(!state.photo||!state.photo.image) return '<p class="hint">📷 No photo was available from the news source for this story. Try the AI illustration.</p>';
+  return `<img src="${esc(state.photo.image)}" alt="Photo from the news source" onerror="this.parentNode.innerHTML='<p class=hint>📷 The source photo could not be shown here.</p>'">
+    <div class="cap">Photo: <a href="${esc(state.photo.url)}" target="_blank" rel="noopener">${esc(state.photo.host)}</a> (credit to the publisher)</div>`;
+}
+function aiHTML(){
+  if(state.aiImage==='loading') return '<p class="hint">🎨 Painting an AI illustration... about 20 seconds</p>';
+  if(state.aiImage) return `<img src="${state.aiImage}" alt="AI illustration"><div><span class="ailabel">AI illustration, not a real photo</span></div>`;
+  return '<button id="aiBtn">🎨 See a Realistic AI Image</button><p class="cap">Made by AI to help picture it. Not a real photo.</p>';
+}
+async function loadPhoto(){
+  try{
+    const urls=(state.base.sources||[]).map(s=>s.url).filter(Boolean);
+    const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'photo',urls})});
+    state.photo=await r.json();
+  }catch(e){ state.photo=null; }
+  const el=document.getElementById('srcPhoto'); if(el) el.innerHTML=photoHTML();
+}
+function wireAI(){
+  const b=document.getElementById('aiBtn'); if(!b) return;
+  b.onclick=async()=>{
+    state.aiImage='loading'; document.getElementById('aiBox').innerHTML=aiHTML();
+    try{
+      const prompt=state.base.image_prompt || state.base.title;
+      const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'aiimage',prompt})});
+      const data=await r.json(); if(!r.ok||data.error) throw new Error(data.error||'Image failed');
+      state.aiImage=data.image;
+    }catch(e){ state.aiImage=null; toast('The AI image did not come through. Please try again.'); }
+    const box=document.getElementById('aiBox'); if(box){ box.innerHTML=aiHTML(); wireAI(); }
+  };
+}
+
+/* ---------- Have a Question? ---------- */
 function guideText(){
-  const g=state.guide, b=state.lastBody; if(!g) return '';
-  const lines=[`WHAT'S NEW, WHAT'S NEXT (Learn...Wow!)`,`For: ${DOOR_LABEL[b.door]}${b.grade?' — '+b.grade:''}`,`Topic: ${b.topic}`,'',`${plain(g.title)} (${g.news_date||''})`,'',plain(g.story||''),plain(g.hook||''),plain(g.explanation||g.what_happened||''),plain(g.deep_dive||'')];
-  if(g.future) lines.push('','FUTURE','1 year: '+plain(g.future.one_year),'5 years: '+plain(g.future.five_years),'20 years: '+plain(g.future.twenty_years));
-  ['big_questions','starters','simple_questions','discussion'].forEach(k=>{ if(g[k]) lines.push('',k.replace('_',' ').toUpperCase(),...g[k].map((x,i)=>`${i+1}. ${plain(x)}`)); });
-  if(g.sources) lines.push('','SOURCES',...g.sources.map(s=>`- ${s.title} (${s.outlet||''}${s.date?', '+s.date:''}) ${s.url}`));
-  return lines.filter(x=>x!==undefined).join('\n').replace(/\n{3,}/g,'\n\n');
+  const v=state.view, g=state.cache[keyOf(v)]; if(!g) return '';
+  const L=[`WHAT'S NEW, WHAT'S NEXT (Learn...Wow!)`,`For: ${viewLabel(v)}${v.door==='teacher'&&v.grade?' — '+v.grade:''}`,`Topic: ${state.base._topic}`,'',`${plain(g.title)} (${g.news_date||''})`,''];
+  ['story','why_important','hook','explanation','what_happened','deep_dive'].forEach(k=>{ if(g[k]) L.push(plain(g[k]),''); });
+  if(g.future) L.push('FUTURE','1 year: '+plain(g.future.one_year),'5 years: '+plain(g.future.five_years),'20 years: '+plain(g.future.twenty_years),'');
+  if(g.bottom_line) L.push('BOTTOM LINE: '+plain(g.bottom_line),'');
+  if(g.cool_factor) L.push('THE COOL FACTOR: '+plain(g.cool_factor),'');
+  ['big_questions','starters','simple_questions','think_about','discussion'].forEach(k=>{ if(g[k]) L.push(k.replace('_',' ').toUpperCase(),...g[k].map((x,i)=>`${i+1}. ${plain(x)}`),''); });
+  if(g.sources) L.push('SOURCES',...g.sources.map(s=>`- ${s.title} (${s.outlet||''}${s.date?', '+s.date:''}) ${s.url}`));
+  return L.join('\n').replace(/\n{3,}/g,'\n\n');
 }
 async function askFollowup(){
   micOff();
   const q=document.getElementById('fuBox').value.trim(); if(!q) return;
   const out=document.getElementById('fuOut');
   out.innerHTML=`<div class="answer"><b>Thinking...</b> <span class="hint">Did You Know? ${esc(FACTS[Math.floor(Math.random()*FACTS.length)])}</span></div>`;
-  state.controller=new AbortController();
   try{
-    const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},signal:state.controller.signal,
-      body:JSON.stringify({mode:'followup',question:q,context:guideText(),audienceLabel:AUDIENCE[state.lastBody.door]})});
-    const data=await r.json(); if(!r.ok||data.error) throw new Error(data.error||'Something went wrong');
+    const data=await post({mode:'followup',question:q,context:guideText(),audienceLabel:audienceText(state.view)});
     const block=document.createElement('div'); block.className='answer';
     block.innerHTML = data.clarify ? `<b>Quick question back:</b> ${esc(data.clarify)}<p class="hint">Type your answer in the box and press Ask.</p>` : `<b>You asked:</b> ${esc(q)}${md(data.answer)}`;
     out.innerHTML=''; out.appendChild(block);
@@ -461,19 +628,41 @@ async function askFollowup(){
   }catch(e){ out.innerHTML = e.name==='AbortError' ? '<div class="err">Stopped.</div>' : `<div class="err">${esc(e.message)}</div>`; }
 }
 
+/* ---------- Just Curious: Any updates on ___? ---------- */
+async function askUpdates(){
+  micOff();
+  const subj=document.getElementById('cuBox').value.trim(); if(!subj) return;
+  const out=document.getElementById('cuOut');
+  out.innerHTML=`<div class="answer"><b>Checking the latest on ${esc(subj)}...</b> <span class="hint">Did You Know? ${esc(FACTS[Math.floor(Math.random()*FACTS.length)])}</span></div>`;
+  try{
+    const data=await post({mode:'updates',subject:subj,audienceLabel:audienceText(state.view)});
+    if(data.clarify){ out.innerHTML=`<div class="answer"><b>Quick question back:</b> ${esc(data.clarify)}<p class="hint">Add a bit more in the box and press Check for Updates.</p></div>`; return; }
+    const ups=data.updates||[];
+    if(!ups.length){ out.innerHTML='<div class="answer">No recent updates turned up. Try wording it a little differently.</div>'; return; }
+    out.innerHTML=`<p class="hint" style="margin-top:10px"><b>Latest on ${esc(subj)}</b>, newest first</p>`+ups.map((u,i)=>`<div class="upd"><span class="d">📅 ${esc(u.date)}</span><b>${esc(u.headline)}</b>${esc(u.what)}<br><i>Why it matters:</i> ${esc(u.why)}<br><a href="${esc(u.url)}" target="_blank" rel="noopener">${esc(u.outlet||'Read more')} →</a><br><button data-full="${i}">✨ Make This a Full Guide</button></div>`).join('');
+    out.querySelectorAll('[data-full]').forEach(b=>b.onclick=()=>{
+      const u=ups[+b.dataset.full], v=state.view;
+      run({ mode:'guide', door:v.door, kidMode:v.kidMode||'together', grade:v.door==='teacher'?(v.grade||''):'', window:'year',
+            topic:`${u.headline} (${u.date}, ${u.outlet||''})`, category:'' });
+    });
+  }catch(e){ out.innerHTML = e.name==='AbortError' ? '<div class="err">Stopped.</div>' : `<div class="err">${esc(e.message)}</div>`; }
+}
+
 /* ---------- Read aloud ---------- */
-function readText(g,d){
-  if(d==='kid') return plain(g.title)+'. '+plain(g.story);
+function readText(g,v){
+  if(v.door==='kid') return [plain(g.title), plain(g.story), plain(g.why_important||''), plain(g.bottom_line||'')].join(' ');
   const f=g.future||{};
-  return [plain(g.title), plain(d==='teacher'?(g.hook||''):''), plain(d==='teacher'&&g.explanation?g.explanation:g.what_happened),
-    'Now what could this mean for the future?', 'In one year: '+plain(f.one_year), 'In five years: '+plain(f.five_years), 'In twenty years: '+plain(f.twenty_years)].join(' ');
+  return [plain(g.title), v.door==='teacher'?plain(g.hook||''):'', plain(v.door==='teacher'&&g.explanation?g.explanation:g.what_happened),
+    'Now what could this mean for the future?', 'In one year: '+plain(f.one_year), 'In five years: '+plain(f.five_years), 'In twenty years: '+plain(f.twenty_years),
+    'The bottom line: '+plain(g.bottom_line||'')].join(' ');
 }
 function speak(text){
   if(!('speechSynthesis' in window)){ toast('Read aloud is not available in this browser.'); return; }
   stopSpeech();
   const u=new SpeechSynthesisUtterance(text); u.rate=0.95; u.lang='en-US';
-  const v=speechSynthesis.getVoices().find(v=>/en-US/.test(v.lang)&&/Google|Samantha|Aria|Jenny|Natural/i.test(v.name)) || speechSynthesis.getVoices().find(v=>/en-US/.test(v.lang));
-  if(v) u.voice=v;
+  const vs=speechSynthesis.getVoices();
+  const voice=vs.find(x=>/en-US/.test(x.lang)&&/Google|Samantha|Aria|Jenny|Natural/i.test(x.name)) || vs.find(x=>/en-US/.test(x.lang));
+  if(voice) u.voice=voice;
   speechSynthesis.speak(u); state.paused=false; document.getElementById('cPause').textContent='⏸ Pause';
 }
 function stopSpeech(){ if('speechSynthesis' in window) speechSynthesis.cancel(); }
@@ -485,7 +674,7 @@ function copyForAI(){
 }
 
 /* ---------- Printable teacher handout ---------- */
-function printHandout(g, body){
+function printHandout(g, v){
   const h=g.handout||{};
   const w=window.open('','_blank');
   if(!w){ toast('Please allow pop-ups to print the handout.'); return; }
@@ -493,12 +682,13 @@ function printHandout(g, body){
   <style>body{font-family:Arial,sans-serif;max-width:720px;margin:30px auto;color:#1E2240;line-height:1.5}
   h1{font-size:24px;border-bottom:4px solid #FFD93B;padding-bottom:6px}h2{font-size:17px;margin-top:20px}
   .box{border:2px solid #1E2240;border-radius:10px;padding:10px 14px;margin-top:6px}.line{border-bottom:1px solid #999;height:28px}
-  .small{font-size:12px;color:#555}</style></head><body>
+  .bl{background:#FFF3B0;border-radius:10px;padding:10px 14px;font-weight:bold;font-size:18px}.small{font-size:12px;color:#555}</style></head><body>
   <p class="small">Name: ______________________ &nbsp; Date: ____________</p>
   <h1>${esc(h.title||g.title)}</h1>
-  <p class="small">${esc(body.topic)} · ${esc(body.grade||'')} · News from ${esc(g.news_date||'')}</p>
+  <p class="small">${esc(state.base._topic)} · ${esc(v.grade||'')} · News from ${esc(g.news_date||'')}</p>
   <h2>What You Need to Know</h2><ol>${(h.key_points||[]).map(x=>`<li>${esc(plain(x))}</li>`).join('')}</ol>
-  <h2>Words to Know</h2><div class="box">${(h.vocab||[]).map(v=>`<p><b>${esc(v.term)}</b>: ${esc(v.meaning)}</p>`).join('')}</div>
+  ${g.bottom_line?`<p class="bl">The Bottom Line: ${esc(plain(g.bottom_line))}</p>`:''}
+  <h2>Words to Know</h2><div class="box">${(h.vocab||[]).map(x=>`<p><b>${esc(x.term)}</b>: ${esc(x.meaning)}</p>`).join('')}</div>
   <h2>Think About It</h2>${(h.questions||[]).map((q,i)=>`<p>${i+1}. ${esc(plain(q))}</p><div class="line"></div><div class="line"></div><div class="line"></div>`).join('')}
   <p class="small" style="margin-top:24px">Source: ${esc((g.sources&&g.sources[0])?(g.sources[0].outlet||g.sources[0].title):'')} · Made with Learn...Wow! "What's New, What's Next"</p>
   <script>window.onload=()=>window.print()<\/script></body></html>`);
@@ -513,18 +703,18 @@ document.getElementById('cPause').onclick=function(){
   else { speechSynthesis.pause(); state.paused=true; this.textContent='▶ Resume'; }
 };
 document.getElementById('cRestart').onclick=()=>{ if(state.lastBody) run(state.lastBody); };
-document.getElementById('cClose').onclick=()=>{ micOff(); stopSpeech(); if(state.controller) state.controller.abort(); document.getElementById('resultArea').classList.add('hidden'); document.getElementById('setup').classList.remove('hidden'); };
+document.getElementById('cClose').onclick=()=>{ micOff(); stopSpeech(); if(state.controller) state.controller.abort(); clearInterval(state.factTimer); document.getElementById('resultArea').classList.add('hidden'); document.getElementById('setup').classList.remove('hidden'); };
 document.getElementById('cBack').onclick=backToStart;
 function backToStart(){
   micOff(); stopSpeech(); if(state.controller) state.controller.abort(); clearInterval(state.factTimer);
-  Object.assign(state,{door:null,grade:null,topic:null,category:null,lastBody:null,guide:null});
-  document.querySelectorAll('.door,.tile,#grades .chip').forEach(x=>x.classList.remove('on'));
+  Object.assign(state,{door:null,kidMode:'together',grade:null,topic:null,category:null,win:'3months',view:null,base:null,cache:{},photo:undefined,aiImage:null,lastBody:null,lastTeacherGrade:null});
+  document.querySelectorAll('.door,.tile,#grades .chip,#kidModes .chip').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('#windows .chip').forEach(x=>x.classList.toggle('on', x.dataset.win==='3months'));
   ['otherTopic','gradeOther'].forEach(id=>document.getElementById(id).value='');
-  document.getElementById('gradeWrap').classList.add('hidden'); document.getElementById('gradeOtherWrap').classList.add('hidden');
+  ['gradeWrap','gradeOtherWrap','kidWrap'].forEach(id=>document.getElementById(id).classList.add('hidden'));
   document.getElementById('resultArea').classList.add('hidden'); document.getElementById('setup').classList.remove('hidden');
   refreshGo(); window.scrollTo({top:0,behavior:'smooth'});
 }
-if('speechSynthesis' in window) speechSynthesis.onvoiceschanged=()=>{};
 </script>
 </body>
 </html>
