@@ -35,6 +35,7 @@ const SHARED_FIELDS = `
   "what_happened": "2 full paragraphs",
   "who": "who made it happen (lab, team, company, agency)",
   "future": { "one_year": "paragraph", "five_years": "paragraph", "twenty_years": "paragraph" },
+  "future_headlines": { "one_year": "one bold, punchy line under 10 words summing up that paragraph", "five_years": "same", "twenty_years": "same, can end with an exclamation point" },
   "bottom_line": "ONE punchy sentence that sums it all up, ending with an exclamation point",
   "definitions": [ { "term": "word", "meaning": "simple meaning" } ],
   "present_tip": "How to Present This tip",
@@ -84,6 +85,7 @@ const STYLE_RULES = `
 - Keep it positive, hopeful and curious. No scary details. No politics, no politicians, no elections, no court fights. For media and communications topics, focus on new tools, formats and ways of learning, not on who said what.
 - No marketing jargon.
 - Be generous and detailed: give full, rich paragraphs.
+- Bold the key words with **double asterisks** in EVERY paragraph, including each "future" paragraph.
 - "present_tip" is a short "How to Present This" tip that fits THIS topic and THIS audience.
 - Never put HTML, citation tags or source markers inside any text field. Plain text and **bold** only.
 - Return ONLY valid JSON, no other text, no code fences.`;
