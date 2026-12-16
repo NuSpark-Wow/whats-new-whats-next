@@ -406,7 +406,7 @@ async function run(body){
   state.view={door:body.door, kidMode:body.kidMode, grade:body.grade};
   document.getElementById('setup').classList.add('hidden');
   document.getElementById('resultArea').classList.remove('hidden');
-  window.scrollTo({top:0,behavior:'smooth'});
+  toolTop();
   showLoading(`Finding what's new in ${body.topic}...`);
   try{
     const data=await post(body);
@@ -716,8 +716,18 @@ function backToStart(){
   ['otherTopic','gradeOther'].forEach(id=>document.getElementById(id).value='');
   ['gradeWrap','gradeOtherWrap','kidWrap'].forEach(id=>document.getElementById(id).classList.add('hidden'));
   document.getElementById('resultArea').classList.add('hidden'); document.getElementById('setup').classList.remove('hidden');
-  refreshGo(); window.scrollTo({top:0,behavior:'smooth'});
+  refreshGo(); toolTop();
 }
+
+/* ---------- Fit the website page (tells the parent page our height) ---------- */
+(function(){
+  if(window.parent===window) return;
+  let last=0;
+  function send(){ const h=Math.ceil(document.documentElement.scrollHeight); if(Math.abs(h-last)>4){ last=h; parent.postMessage({lwToolHeight:h},'*'); } }
+  if('ResizeObserver' in window) new ResizeObserver(send).observe(document.body);
+  window.addEventListener('load',send); setInterval(send,1500); send();
+})();
+function toolTop(){ if(window.parent!==window) parent.postMessage({lwToolScroll:true},'*'); else window.scrollTo({top:0,behavior:'smooth'}); }
 </script>
 </body>
 </html>
