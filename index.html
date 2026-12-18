@@ -639,7 +639,7 @@ function render(){
   h+=`<div class="actions">
     <button id="aRead">🔊 Read It to Me</button>
     ${d==='teacher'?'<button id="aPrint">🖨️ Print Class Handout</button>':''}
-    <button id="aCopy" class="alt">📋 Copy for Another AI</button>
+    <button id="aCopy" class="alt" data-lwx>🤩 Wow! Get More Interesting Facts!</button>
     <button id="aNew" class="alt">✨ New Topic</button>
   </div>
   <div class="sec"><h3>🙋 Have a Question?</h3><p class="hint">Ask anything about this advancement, for example: how does it work, when will we see it, is it safe?</p>
@@ -766,11 +766,12 @@ function speak(text){
 }
 function stopSpeech(){ if('speechSynthesis' in window) speechSynthesis.cancel(); }
 
-/* ---------- Copy for another AI ---------- */
+/* ---------- Get More Interesting Facts ---------- */
 function copyForAI(){
-  const t='Please take another look at this guide. Check the facts, add anything important that is missing, and suggest a fun way to share it:\n\n'+guideText();
-  navigator.clipboard.writeText(t).then(()=>toast('Copied. Paste it into ChatGPT, Gemini or any AI for another look.'),()=>toast('Copy did not work in this browser.'));
+  lwMore(document.getElementById('aCopy'), wnTopic(), guideText());
 }
+function wnTopic(){ const g=state.view&&state.cache[keyOf(state.view)]; return plain((g&&g.title)||(state.base&&state.base._topic)||''); }
+window.lwTopic=wnTopic;
 
 /* ---------- Printable teacher handout ---------- */
 function printHandout(g, v){
@@ -825,5 +826,8 @@ function backToStart(){
 })();
 function toolTop(){ if(window.parent!==window) parent.postMessage({lwToolScroll:true},'*'); else window.scrollTo({top:0,behavior:'smooth'}); }
 </script>
+<!-- Learn...Wow! extras: Get More Interesting Facts + the Google line (shared file in the answer-man project) -->
+<script>window.lwMore=window.lwMore||function(b){var t=b.textContent;b.textContent="Please try again in a moment";setTimeout(function(){b.textContent=t},2500)};</script>
+<script src="https://answer-man.vercel.app/lw-extras.js" defer></script>
 </body>
 </html>
