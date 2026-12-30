@@ -6,7 +6,6 @@
 const MODEL = process.env.ANTHROPIC_MODEL || 'claude-sonnet-5-5';
 const API_KEY = process.env.ANTHROPIC_API_KEY;
 const GEMINI_KEY = process.env.GEMINI_API_KEY;
-const GEMINI_MODEL = process.env.GEMINI_IMAGE_MODEL || 'gemini-2.5-flash-image';
 
 function today() {
   return new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'America/New_York' });
@@ -193,21 +192,11 @@ async function findSourcePhoto(urls) {
 
 async function geminiImage(prompt) {
   if (!GEMINI_KEY) throw new Error('Missing GEMINI_API_KEY');
-  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${GEMINI_KEY}`, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({
-      contents: [{ parts: [{ text: `Realistic, bright, family-friendly educational illustration: ${prompt}. No text, no words, no logos, no real people.` }] }],
-      generationConfig: { responseModalities: ['TEXT', 'IMAGE'] }
-    })
-  });
-  const data = await r.json();
-  if (!r.ok) throw new Error((data && data.error && data.error.message) || 'Image request failed');
-  const parts = (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [];
-  const img = parts.find(p => p.inlineData || p.inline_data);
-  if (!img) throw new Error('No image came back. Please try again.');
-  const d = img.inlineData || img.inline_data;
-  return `data:${d.mimeType || d.mime_type || 'image/png'};base64,${d.data}`;
+  // Which picture AI is used comes from the LearnWow master setting (see _picture.js).
+  const pic = await require('./_picture').draw([{ text: `Realistic, bright, family-friendly educational illustration: ${prompt}. No text, no words, no logos, no real people.` }]);
+  if (pic.failed) throw new Error('Image request failed');
+  if (pic.declined) throw new Error('No image came back. Please try again.');
+  return `data:${pic.type};base64,${pic.data}`;
 }
 
 /* ---------- Handler ---------- */
